@@ -1,0 +1,9 @@
+{
+  "apiVersion": "policy/v1",
+  "kind": "PodDisruptionBudget",
+  "metadata": {"namespace": "demo", "name": "catalog"},
+  "spec": {
+    "selector": {"matchLabels": {"app": "catalog"}},
+    "maxUnavailable": "25%"
+  }
+}

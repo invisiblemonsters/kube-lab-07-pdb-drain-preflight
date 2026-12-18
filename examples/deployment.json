@@ -1,0 +1,19 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {"namespace": "demo", "name": "catalog"},
+  "spec": {
+    "replicas": 3,
+    "selector": {"matchLabels": {"app": "catalog"}},
+    "template": {
+      "metadata": {"labels": {"app": "catalog", "tier": "frontend"}},
+      "spec": {
+        "containers": [{
+          "name": "web",
+          "image": "nginx:1.27",
+          "resources": {"requests": {"cpu": "200m"}}
+        }]
+      }
+    }
+  }
+}
